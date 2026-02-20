@@ -1,0 +1,14 @@
+# 大宗商品监控定时任务配置
+# 使用: crontab /path/to/commodity-monitor
+
+# 环境配置
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/admin/.npm-global/bin:/home/admin/.openclaw/workspace/crypto-monitor/venv/bin
+VENV_PATH=/home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python
+PYTHONPATH=/home/admin/.openclaw/workspace/crypto-monitor
+
+# 每天早上9点发送大宗商品报告
+0 9 * * * cd /home/admin/.openclaw/workspace/crypto-monitor && /home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python scripts/commodity_monitor.py >> logs/commodity-cron.log 2>&1
+
+# 每天晚上8点发送大宗商品报告
+0 20 * * * cd /home/admin/.openclaw/workspace/crypto-monitor && /home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python scripts/commodity_monitor.py >> logs/commodity-cron.log 2>&1

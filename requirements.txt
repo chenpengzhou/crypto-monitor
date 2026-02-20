@@ -1,0 +1,7 @@
+# 加密货币监控依赖
+requests>=2.28.0
+pyyaml>=6.0
+ccxt>=4.0.0
+python-dotenv>=1.0.0
+aiohttp>=3.8.0
+asyncio>=3.4.3

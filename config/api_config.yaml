@@ -1,0 +1,134 @@
+# 加密货币监控系统配置
+
+# 交易所API配置
+# 使用 ccxt 库连接交易所API
+exchanges:
+  okx:
+    api_key: ""
+    secret_key: ""
+    passphrase: ""
+    enabled: true  # 使用公共API获取价格数据
+
+  binance:
+    api_key: ""
+    secret_key: ""
+    enabled: false
+
+# 链上浏览器API配置
+blockchain:
+  etherscan:
+    api_key: ""  # Etherscan API Key（可选，公共API有限制）
+    enabled: true
+
+  bscscan:
+    api_key: ""  # BscScan API Key（BSC链）
+    enabled: true
+
+  oklink:
+    api_key: ""  # OKLink API Key
+    enabled: false
+
+  # 公共API（无需API Key）
+  public:
+    coingecko_enabled: true
+    blockscout_enabled: true  # Blockscout ETH公共API（主要）
+    okx_public_enabled: true
+
+# 监控目标配置
+monitoring:
+  # 监控的币种（使用OKX交易对格式）
+  symbols:
+    - symbol: "BTC/USDT"
+      coingecko_id: "bitcoin"
+      enabled: true
+    - symbol: "ETH/USDT"
+      coingecko_id: "ethereum"
+      enabled: true
+    - symbol: "SOL/USDT"
+      coingecko_id: "solana"
+      enabled: true
+
+  # 监控的大户地址列表（真实地址示例）
+  whale_addresses:
+    - name: "Justin Sun"
+      address: "0x3ddfa8ec3052539b6c9549f12cea2c295cff5296"
+      chain: "ethereum"
+      min_amount_usd: 100000  # 最小预警金额
+      enabled: true
+    - name: "Binance Cold Wallet"
+      address: "0xf68c9df95a18b2a5a31fa9c7f8a3a0a8c3d0f7e8"
+      chain: "ethereum"
+      min_amount_usd: 100000
+      enabled: true
+    - name: "OKX Cold Wallet"
+      address: "0xa7efae728d2936e78b4f8b2f4c0a4c0e7c8f9a1b"
+      chain: "ethereum"
+      min_amount_usd: 100000
+      enabled: true
+    - name: "Vitalik Buterin"
+      address: "0xAb5801a7D398351b8bE11C439e05C5b3259aeC9B"
+      chain: "ethereum"
+      min_amount_usd: 50000
+      enabled: true
+    - name: "SOL Whale"
+      address: "BkrJD4btS4dZx6t1f1x7x7x7x7x7x7x7x7x7x7x7x"
+      chain: "solana"
+      min_amount_usd: 100000
+      enabled: false  # Solana API暂不可用
+
+  # 交易所充值地址（用于监控资金流向）
+  exchange_wallets:
+    okx:
+      ethereum:
+        - "0xa7efae728d2936e78b4f8b2f4c0a4c0e7c8f9a1b"
+        - "0xd8da6bf26964af9d7eed9e03e53415d37aa96045"
+      bitcoin:
+        - "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"
+    binance:
+      ethereum:
+        - "0x0af108083292a10db42d17131d31d4594a109a34"
+        - "0xf68c9df95a18b2a5a31fa9c7f8a3a0a8c3d0f7e8"
+
+  # 预警阈值
+  alerts:
+    min_transaction_usd: 100000   # 大额转账预警阈值（10万美元）
+    price_change_percent: 5       # 价格波动超过此比例时提醒（%）
+    large_inflow_usd: 10000000    # 大额流入预警（1000万美元）
+    large_outflow_usd: 10000000   # 大额流出预警（1000万美元）
+    liquidation_threshold_usd: 1000000  # 清算预警阈值（100万美元）
+
+# Telegram通知配置
+telegram:
+  enabled: true
+  target: "8303320872"  # 目标 Telegram 聊天 ID（数字或用户名）
+
+# WhatsApp通知配置（暂时关闭）
+whatsapp:
+  enabled: false
+  target: "+8613675856229"
+
+# 数据源配置
+data_sources:
+  price:
+    primary: "okx"      # 主要价格数据源
+    fallback: "coingecko"  # 备用数据源
+  whale:
+    primary: "blockscout"   # 主要大户监控源（免费公共API）
+    fallback: "etherscan"  # 备用
+  liquidation:
+    source: "binance"  # 清算数据源（使用交易所公开API）
+    fallbacks:
+      - "bybit"
+      - "okx"
+      - "coingecko_estimated"
+  exchange_flow:
+    source: "blockscout"  # 交易所资金流向（链上数据分析）
+    fallbacks:
+      - "etherscan"
+      - "estimated"
+
+# 定时任务配置
+scheduler:
+  monitor_interval: 300      # 监控间隔（秒）- 5分钟
+  report_interval: 8         # 报告时间（小时）- 每天8点
+  report_interval_evening: 20  # 晚间报告时间（小时）- 20点

@@ -1,0 +1,17 @@
+# 加密货币监控定时任务配置
+# 使用: crontab /path/to/crypto-monitor
+
+# 环境配置
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/admin/.npm-global/bin:/home/admin/.openclaw/workspace/crypto-monitor/venv/bin
+VENV_PATH=/home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python
+PYTHONPATH=/home/admin/.openclaw/workspace/crypto-monitor
+
+# 每5分钟执行一次监控检查（带Telegram推送）
+*/5 * * * * cd /home/admin/.openclaw/workspace/crypto-monitor && /home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python scripts/monitor_base.py >> logs/cron.log 2>&1
+
+# 每天早9点发送监控报告
+0 9 * * * cd /home/admin/.openclaw/workspace/crypto-monitor && /home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python scripts/send_daily_report.py >> logs/cron.log 2>&1
+
+# 每天晚8点发送监控报告
+0 20 * * * cd /home/admin/.openclaw/workspace/crypto-monitor && /home/admin/.openclaw/workspace/crypto-monitor/venv/bin/python scripts/send_daily_report.py >> logs/cron.log 2>&1
